@@ -1,0 +1,30 @@
+
+
+
+
+
+
+
+#entete{
+  background-color: gray;
+  Font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  Font-weight: bold;
+}
+.mon-bouton {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.mon-bouton:hover {
+  background-color: #0056b3;
+}
+
+table{
+  margin-top: 30px;
+
+}

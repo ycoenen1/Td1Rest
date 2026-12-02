@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+</head>
+<body>
+<ul id="slide-out" class="sidenav sidenav-fixed">
+  <li><a  class="brand-logo"><i class="material-icons">list_alt</i><%= title %></a></li>
+  <li><div class="divider"></div></li>
+  <li><a href="/marques"><i class="material-icons">collections</i>Marque</a></li>
+  <li><a href="/energies"><i class="material-icons">collections</i>Energies</a></li>
+
+</ul>
+<div class="container">
+  <div class="row">
+    <div class="col s12">
+      <table class="striped highlight responsive-table">
+        <thead>
+        <tr id="entete">
+          <th>Index</th>
+          <th>Modeles</th>
+          <th>Marques</th>
+          <th>Energies</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% modeles.data.forEach(function (m, index) { %>
+          <tr >
+            <td><%= index + 1 %></td>
+            <td><a href="/voiture/<%= m.documentId %>"><%= m.Name %></a></td>
+            <td><%= m.marque.Name %></td>
+            <td>
+              <% m.energies.forEach(function(e){%>
+                <%=e.Name%>;
+              <%})  %>
+            </td>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</html>

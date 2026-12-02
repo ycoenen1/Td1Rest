@@ -1,0 +1,62 @@
+var express = require('express');
+var router = express.Router();
+
+/* GET home page. */
+router.get('/', async function(req, res, next) {
+
+  var modeles =  await fetch('http://localhost:1337/api/Modeles?populate=*').then((res) => res.json());
+
+  res.render('index', { title: 'Modeles', modeles: modeles });
+});
+
+
+router.get('/marques/', async function(req, res, next) {
+  var reponse = await fetch('http://localhost:1337/api/Marques/').then((res) => res.json());
+
+  res.render('marques', { title:'Marques',reponse: reponse });
+});
+router.get('/energies/', async function(req, res, next) {
+  var reponse = await fetch('http://localhost:1337/api/Energies').then((res) => res.json());
+  res.render('energies', { title:'Energies',reponse: reponse });
+});
+router.post('/modifEnergie/:documentId', async function (req, res) {
+  const { documentId } = req.params;
+  const { Name, Description } = req.body;
+
+  await fetch(`http://localhost:1337/api/Energies/${documentId}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ data: { Name, Description } })
+  });
+
+  res.redirect('/energies');
+});
+router.get('/modifEnergie/:documentId', async function (req, res, next) {
+  const { documentId } = req.params;
+
+  const reponse = await fetch(`http://localhost:1337/api/Energies/${documentId}`)
+      .then((r) => r.json());
+
+  res.render('modifEnergie', { title: 'Energie', energie: reponse.data });
+});
+router.post('/supprimerEnergie/:documentId', async function (req, res) {
+  const { documentId } = req.params;
+
+  await fetch(`http://localhost:1337/api/Energies/${documentId}`, {
+    method: 'DELETE',
+  });
+
+
+  res.redirect('/energies');
+
+})
+router.get('/voiture/', async function(req, res, next) {
+  var reponse = await fetch('http://localhost:1337/api/Modeles?populate=:documentId').then((res) => res.json());
+
+  res.render('voiture', { title:'Marques',reponse: reponse });
+});
+
+
+
+
+module.exports = router;
