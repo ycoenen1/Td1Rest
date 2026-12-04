@@ -39,21 +39,42 @@ router.get('/modifEnergie/:documentId', async function (req, res, next) {
 
   res.render('modifEnergie', { title: 'Energie', energie: reponse.data });
 });
-router.post('/supprimerEnergie/:documentId', async function (req, res) {
+router.get('/supprimerEnergie/:documentId', async function (req, res) {
   const { documentId } = req.params;
 
-  await fetch(`http://localhost:1337/api/Energies/${documentId}`, {
+  const reponse = await fetch(`http://localhost:1337/api/energies/${documentId}`, {
     method: 'DELETE',
   });
 
+  if (!reponse.ok) {
+    console.log('Erreur Strapi :', reponse.status, await reponse.text());
+  }
 
   res.redirect('/energies');
-
-})
+});
 router.get('/voiture/', async function(req, res, next) {
   var reponse = await fetch('http://localhost:1337/api/Modeles?populate=:documentId').then((res) => res.json());
 
   res.render('voiture', { title:'Marques',reponse: reponse });
+});
+router.get('/ajouterEnergie', function (req, res) {
+  res.render('ajouterEnergie', { title: 'Energie' });
+});
+
+router.post('/ajouterEnergie', async function (req, res) {
+  const { Name, Description } = req.body;
+
+  const reponse = await fetch('http://localhost:1337/api/energies', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ data: { Name, Description } })
+  });
+
+  if (!reponse.ok) {
+    console.log('Erreur Strapi :', reponse.status, await reponse.text());
+  }
+
+  res.redirect('/energies');
 });
 
 
