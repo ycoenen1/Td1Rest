@@ -32,16 +32,12 @@
         </thead>
         <tbody>
         <% modeles.data.forEach(function (m, index) { %>
-          <tr >
+          <tr onclick="window.location='/voiture/<%= m.documentId %>'">
             <td><%= index + 1 %></td>
             <td><%= m.Name %></td>
             <td><%= m.marque.Name %></td>
-            <td>
-              <% m.energies.forEach(function(e){%>
-                <%=e.Name%>;
-              <%})  %>
-            </td>
-            <td><a href="/modifModele/<%=m.documentId%>"><i class="material-icons">edit</i></a><a href="/supprimerModele/<%=m.documentId%>"><i class="material-icons">delete</i></a>
+            <td><%= m.energies.map(function(e){return e.Name;}).join(', ')%></td>
+            <td><a href="/modifModele/<%=m.documentId%>" onclick="event.stopPropagation()"><i class="material-icons">edit</i></a><a href="/supprimerModele/<%=m.documentId%>" onclick="event.stopPropagation()"><i class="material-icons">delete</i></a>
             </td>
           </tr>
         <% }) %>

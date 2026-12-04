@@ -215,6 +215,13 @@ router.post('/ajouterModele', async function (req, res) {
 
   res.redirect('/');
 });
+router.get('/voiture/:documentId', async function (req, res) {
+  const { documentId } = req.params;
+
+  const reponse = await fetch(`http://localhost:1337/api/modeles/${documentId}?populate=*`).then((r) => r.json());
+
+  res.render('voiture', { title: 'Modele', modele: reponse.data });
+});
 
 
 
