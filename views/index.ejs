@@ -18,7 +18,7 @@
   <div class="row">
     <div class="col s12 l9 offset-l3">
       <div class="center-align">
-        <a href="/ajouterEnergie/"><i class="material-icons">add_circle</i></a>
+        <a href="/ajouterModele/"><i class="material-icons">add_circle</i></a>
       </div>
       <table class="striped highlight responsive-table">
         <thead>
@@ -41,7 +41,7 @@
                 <%=e.Name%>;
               <%})  %>
             </td>
-            <td><a href="/modifEnergie/"><i class="material-icons">edit</i></a><a href="/supprimerModele/<%=m.documentId%>"><i class="material-icons">delete</i></a>
+            <td><a href="/modifModele/<%=m.documentId%>"><i class="material-icons">edit</i></a><a href="/supprimerModele/<%=m.documentId%>"><i class="material-icons">delete</i></a>
             </td>
           </tr>
         <% }) %>

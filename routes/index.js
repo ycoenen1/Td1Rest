@@ -141,6 +141,80 @@ router.get('/supprimerModele/:documentId', async function (req, res) {
 
   res.redirect('/');
 });
+router.get('/modifModele/:documentId', async function (req, res) {
+  const { documentId } = req.params;
+
+  const modele = await fetch(`http://localhost:1337/api/Modeles/${documentId}?populate=*`).then((r) => r.json());
+  const marques = await fetch('http://localhost:1337/api/Marques').then((r) => r.json());
+  const energies = await fetch('http://localhost:1337/api/Energies').then((r) => r.json());
+
+  res.render('modifModele', {
+    title: 'Modele',
+    modele: modele.data,
+    marques: marques.data,
+    energies: energies.data
+  });
+});
+router.post('/modifModele/:documentId', async function (req, res) {
+  const { documentId } = req.params;
+  const { Name, Description, marque } = req.body;
+
+
+  const energies = [].concat(req.body.energies || []);
+
+  const reponse = await fetch(`http://localhost:1337/api/modeles/${documentId}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      data: {
+        Name,
+        Description,
+        marque: { set: marque ? [marque] : [] },
+        energies: { set: energies }
+      }
+    })
+  });
+
+  if (!reponse.ok) {
+    console.log('Erreur Strapi :', reponse.status, await reponse.text());
+  }
+
+  res.redirect('/');
+});
+router.get('/ajouterModele', async function (req, res) {
+
+  const marques = await fetch('http://localhost:1337/api/Marques').then((r) => r.json());
+  const energies = await fetch('http://localhost:1337/api/Energies').then((r) => r.json());
+
+  res.render('ajouterModele', {
+    title: 'Modele',
+    marques: marques.data,
+    energies: energies.data
+  });
+});
+router.post('/ajouterModele', async function (req, res) {
+  const { Name, Description, marque } = req.body;
+  const energies = [].concat(req.body.energies || []);
+
+  const reponse = await fetch('http://localhost:1337/api/modeles', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      data: {
+        Name,
+        Description,
+        marque: { connect: marque ? [marque] : [] },
+        energies: { connect: energies }
+      }
+    })
+  });
+
+  if (!reponse.ok) {
+    console.log('Erreur Strapi :', reponse.status, await reponse.text());
+  }
+
+  res.redirect('/');
+});
 
 
 
