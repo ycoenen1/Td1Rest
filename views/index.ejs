@@ -24,20 +24,20 @@
         <thead>
         <tr id="entete">
           <th>Index</th>
-          <th>Modeles</th>
-          <th>Marques</th>
+          <th>Modele</th>
+          <th>Marque</th>
           <th>Energies</th>
           <th></th>
         </tr>
         </thead>
         <tbody>
         <% modeles.data.forEach(function (m, index) { %>
-          <tr onclick="window.location='/voiture/<%= m.documentId %>'">
+          <tr class="cliquable" onclick="window.location='/voiture/<%= m.documentId %>'">
             <td><%= index + 1 %></td>
             <td><%= m.Name %></td>
             <td><%= m.marque.Name %></td>
             <td><%= m.energies.map(function(e){return e.Name;}).join(', ')%></td>
-            <td><a href="/modifModele/<%=m.documentId%>" onclick="event.stopPropagation()"><i class="material-icons">edit</i></a><a href="/supprimerModele/<%=m.documentId%>" onclick="event.stopPropagation()"><i class="material-icons">delete</i></a>
+            <td><a href="/modifModele/<%=m.documentId%>" onclick="event.stopPropagation()"><i class="material-icons">edit</i></a><a href="/supprimerModele/<%=m.documentId%>" onclick="event.stopPropagation(); return confirm('Supprimer ce modèle ?')"><i class="material-icons">delete</i></a>
             </td>
           </tr>
         <% }) %>

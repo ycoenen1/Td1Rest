@@ -38,7 +38,7 @@
 
                 <div class="card-action">
                     <a href="/modifModele/<%= modele.documentId %>" class="teal-text">Modifier</a>
-                    <a href="/supprimerModele/<%= modele.documentId %>" class="red-text" >Supprimer</a>
+                    <a href="/supprimerModele/<%= modele.documentId %>" onclick="return confirm('Supprimer ce modéle ?')" class="red-text" >Supprimer</a>
                     <a href="/" class="grey-text">Retour</a>
                 </div>
             </div>

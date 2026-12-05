@@ -37,7 +37,7 @@
                         <td><%= index + 1 %></td>
                         <td><%= r.Name %></td>
                         <td><%= r.Description %></td>
-                        <td><a href="/modifEnergie/<%=r.documentId%>"><i class="material-icons">edit</i></a><a href="/supprimerEnergie/<%=r.documentId%>"><i class="material-icons">delete</i></a>
+                        <td><a href="/modifEnergie/<%=r.documentId%>"><i class="material-icons">edit</i></a><a href="/supprimerEnergie/<%=r.documentId%>" onclick="return confirm('Supprimer cette énergie ?')"><i class="material-icons">delete</i></a>
                             </td>
                     </tr>
                 <% }) %>

@@ -31,7 +31,6 @@
                 <p> Energies</p>
                 <% var mesEnergies = modele.energies.map(function (e) { return e.documentId; }); %>
                 <select name="energies" multiple>
-                    <option value="" disabled>Choisir les énergies</option>
                     <% energies.forEach(function (e) { %>
                         <option value="<%= e.documentId %>" <%= mesEnergies.includes(e.documentId) ? 'selected' : '' %>><%= e.Name %></option>
                     <% }) %>

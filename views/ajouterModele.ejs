@@ -30,7 +30,6 @@
                 </select>
                 <p> Energies</p>
                 <select name="energies" multiple>
-                    <option value="" >Choisir les énergies</option>
                     <% energies.forEach(function (e) { %>
                         <option value="<%= e.documentId %>"><%= e.Name %></option>
                     <% }) %>

@@ -37,7 +37,7 @@
                         <td><%= index + 1 %></td>
                         <td><%= r.Name %></td>
                         <td><%= r.Description %></td>
-                        <td><a href="/modifMarque/<%=r.documentId%>"><i class="material-icons">edit</i></a><a href="/supprimerMarque/<%=r.documentId%>"><i class="material-icons">delete</i></a>
+                        <td><a href="/modifMarque/<%=r.documentId%>"><i class="material-icons">edit</i></a><a href="/supprimerMarque/<%=r.documentId%>" onclick="return confirm('Supprimer cette marque ?')"><i class="material-icons">delete</i></a>
                         </td>
                     </tr>
                 <% }) %>
