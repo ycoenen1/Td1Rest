@@ -124,24 +124,6 @@ Pour enregistrer la marque et les énergies d'un modèle, l'application envoie �
 - **à la création** : `connect`, qui relie le nouveau modèle à la marque et aux énergies choisies
 - **à la modification** : `set`, qui remplace les relations existantes par celles choisies dans le formulaire. Une énergie décochée est donc bien retirée.
 
-## Personnaliser le thème
-
-Les couleurs du site sont regroupées en haut de `public/stylesheets/style.css`, dans le bloc `:root` :
-
-```css
-:root {
-  --principale: #00897b;        /* couleur principale */
-  --principale-foncee: #00796b; /* survol des boutons */
-  --principale-claire: #e0f2f1; /* fonds légers, survol */
-  --danger: #e53935;            /* suppression */
-  ...
-}
-```
-
-Changer une de ces valeurs modifie la couleur partout sur le site.
-
-Chaque règle du fichier commence par `body`. Les pages chargent `style.css` **avant** Materialize, et sans ce préfixe, Materialize écraserait certaines règles.
-
 ## Limites connues
 
 - **Pas de connexion utilisateur** : n'importe qui ayant accès au site peut ajouter, modifier ou supprimer des données.
